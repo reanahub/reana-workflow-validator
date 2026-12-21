@@ -46,7 +46,7 @@ COPY . /code
 # host source mount, so install the injected Commons checkout non-editably.
 # hadolint ignore=DL3013
 RUN if test -e modules/reana-commons; then \
-      pip install --no-cache-dir "modules/reana-commons[cwl,snakemake,yadage]" --upgrade; \
+      pip install --no-cache-dir "modules/reana-commons[cwl,snakemake,snakemake-xrootd,yadage]" --upgrade; \
     fi && \
     pip install --no-cache-dir . && \
     pip check

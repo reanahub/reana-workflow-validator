@@ -16,8 +16,9 @@ from setuptools import find_packages, setup
 readme = open("README.md").read()
 
 install_requires = [
-    # All workflow engines are needed to load and serialize every spec type.
-    "reana-commons[cwl,snakemake,yadage]>=0.95.0a29,<0.96.0",
+    # All workflow engines are needed to load and serialize every spec type,
+    # and the Snakemake storage plugins that the workflow engine supports.
+    "reana-commons[cwl,snakemake,snakemake-xrootd,yadage]>=0.95.0a29,<0.96.0",
 ]
 
 extras_require = {

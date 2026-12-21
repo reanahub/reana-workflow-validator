@@ -37,6 +37,36 @@ SERIAL_REANA_YAML = (
 )
 
 
+SNAKEMAKE_XROOTD_REANA_YAML = (
+    "workflow:\n"
+    "  type: snakemake\n"
+    "  file: Snakefile\n"
+    "inputs:\n"
+    "  files:\n"
+    "    - Snakefile\n"
+)
+
+SNAKEMAKE_XROOTD_SNAKEFILE = """storage:
+    provider="xrootd",
+
+
+rule all:
+    input:
+        "results/size.txt",
+
+
+rule size:
+    input:
+        storage.xrootd("root://eospublic.cern.ch//eos/opendata/lhcb/file.root"),
+    output:
+        "results/size.txt",
+    container:
+        "docker://docker.io/library/busybox:1.36"
+    shell:
+        "wc -c < {input} > {output}"
+"""
+
+
 def _extract_report(stdout):
     """Pull the sentinel-wrapped JSON report out of captured stdout."""
     start = stdout.index(REPORT_START) + len(REPORT_START)
@@ -197,6 +227,27 @@ def test_main_loads_serial_bundle(tmp_path, monkeypatch, capsys):
     assert exit_code == EXIT_LOADED
     assert report["error"] is None
     assert report["reana_specification"]["workflow"]["type"] == "serial"
+
+
+def test_main_loads_snakemake_bundle_using_xrootd_storage(
+    tmp_path, monkeypatch, capsys
+):
+    """A Snakemake bundle using XRootD storage loads, as the engine runs it."""
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
+    (input_dir / "reana.yaml").write_text(SNAKEMAKE_XROOTD_REANA_YAML)
+    (input_dir / "Snakefile").write_text(SNAKEMAKE_XROOTD_SNAKEFILE)
+    monkeypatch.setattr(cli, "INPUT_DIR", str(input_dir))
+    monkeypatch.setattr(cli, "WORK_DIR", str(tmp_path / "work"))
+    monkeypatch.chdir(tmp_path)
+
+    exit_code = cli.main()
+
+    report = _extract_report(capsys.readouterr().out)
+    assert report["error"] is None
+    assert exit_code == EXIT_LOADED
+    steps = report["reana_specification"]["workflow"]["specification"]["steps"]
+    assert [step["name"] for step in steps] == ["size"]
 
 
 def test_main_suppresses_loader_stdout_and_stderr(tmp_path, monkeypatch, capsys):
