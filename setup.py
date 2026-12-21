@@ -48,6 +48,7 @@ setup(
     name="reana-workflow-validator",
     version=version,
     description=__doc__,
+    license="MIT",
     long_description=readme,
     long_description_content_type="text/markdown",
     author="REANA",
@@ -65,7 +66,6 @@ setup(
     python_requires=">=3.8",
     classifiers=[
         "Development Status :: 3 - Alpha",
-        "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3",
         "Topic :: Scientific/Engineering",
