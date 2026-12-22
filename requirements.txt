@@ -81,9 +81,10 @@ python-dateutil==4.0.0    # via bravado, bravado-core, prov
 pytz==2026.6              # via bravado-core
 pyyaml==6.0.4             # via bravado, bravado-core, conda-inject, packtivity, reana-commons, snakemake, swagger-spec-validator, yadage, yadage-schemas, yte
 rdflib==5.0.0             # via cwltool, prov, schema-salad
-reana-commons[cwl,snakemake,snakemake-xrootd,yadage]==0.95.0a31	# via reana-workflow-validator (setup.py)
+reana-commons[cwl,snakemake,snakemake-xrootd,yadage]==0.95.0a31  # via reana-workflow-validator (setup.py)
 referencing==0.37.0       # via snakemake
 requests[security]==2.34.2  # via bravado, bravado-core, cachecontrol, cwltool, packtivity, schema-salad, snakemake, yadage, yadage-schemas
+reretry==0.11.8           # via snakemake-storage-plugin-xrootd
 rfc3987==1.3.8            # via jsonschema
 rich==15.0.0              # via rich-argparse
 rich-argparse==1.8.0      # via schema-salad
@@ -97,12 +98,13 @@ six==1.17.0               # via bravado, bravado-core, fs, jsonpath-rw, jsonsche
 smart-open==7.7.1         # via snakemake
 smmap==5.0.3              # via gitdb
 snakemake==9.27.2         # via reana-commons
-snakemake-interface-common==1.23.0  # via snakemake, snakemake-interface-executor-plugins, snakemake-interface-logger-plugins, snakemake-interface-report-plugins, snakemake-interface-scheduler-plugins, snakemake-interface-storage-plugins
+snakemake-interface-common==1.23.0  # via snakemake, snakemake-interface-executor-plugins, snakemake-interface-logger-plugins, snakemake-interface-report-plugins, snakemake-interface-scheduler-plugins, snakemake-interface-storage-plugins, snakemake-storage-plugin-xrootd
 snakemake-interface-executor-plugins==9.4.0  # via snakemake
 snakemake-interface-logger-plugins==2.1.0  # via snakemake
 snakemake-interface-report-plugins==1.3.0  # via snakemake
 snakemake-interface-scheduler-plugins==2.0.2  # via snakemake
-snakemake-interface-storage-plugins==4.4.1  # via snakemake
+snakemake-interface-storage-plugins==4.4.1  # via snakemake, snakemake-storage-plugin-xrootd
+snakemake-storage-plugin-xrootd==1.2.0  # via reana-commons
 sqlalchemy==2.0.58        # via sqlmodel
 sqlmodel==0.0.37          # via snakemake
 strict-rfc3339==0.7       # via jsonschema
@@ -120,6 +122,7 @@ wcmatch==11.2             # via reana-commons
 webcolors==25.10.0        # via jsonschema
 werkzeug==3.1.9           # via reana-commons
 wrapt==2.5.2              # via smart-open, snakemake, snakemake-interface-storage-plugins
+xrootd==6.2.3             # via snakemake-storage-plugin-xrootd
 yadage==0.21.2            # via reana-commons
 yadage-schemas==0.11.1    # via packtivity, reana-commons, yadage
 yte==1.9.4                # via snakemake
