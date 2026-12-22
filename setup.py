@@ -18,7 +18,7 @@ readme = open("README.md").read()
 install_requires = [
     # All workflow engines are needed to load and serialize every spec type,
     # and the Snakemake storage plugins that the workflow engine supports.
-    "reana-commons[cwl,snakemake,snakemake-xrootd,yadage]>=0.95.0a29,<0.96.0",
+    "reana-commons[cwl,snakemake,snakemake-xrootd,yadage]>=0.95.0a31,<0.96.0",
 ]
 
 extras_require = {
