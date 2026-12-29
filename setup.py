@@ -64,11 +64,12 @@ setup(
             "reana-validate-spec=reana_workflow_validator.cli:main",
         ],
     },
-    python_requires=">=3.8",
+    python_requires=">=3.12",
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.12",
         "Topic :: Scientific/Engineering",
     ],
 )
